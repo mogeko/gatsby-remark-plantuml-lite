@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Setup registry url with NPM
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           registry-url: https://registry.npmjs.org
           node-version-file: package.json
@@ -22,11 +22,11 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Rename before Publish to GitHub Packages
-        uses: mikefarah/yq@v4.54.1
+        uses: mikefarah/yq@v4.54.3
         with:
           cmd: yq -i '.name = "@mogeko/gatsby-remark-plantuml-lite"' 'package.json'
       - name: Setup registry url with GitHub Packages
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           registry-url: https://npm.pkg.github.com
           node-version-file: package.json
